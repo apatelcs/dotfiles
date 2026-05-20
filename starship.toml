@@ -1,0 +1,56 @@
+format = """
+$directory $git_branch$git_status
+$character
+"""
+
+right_format = """
+$nodejs
+"""
+
+add_newline = false
+
+palette = 'gruvbox_dark'
+
+[palettes.gruvbox_dark]
+color_fg0 = '#fbf1c7'
+color_bg1 = '#3c3836'
+color_bg3 = '#665c54'
+color_blue = '#458588'
+color_aqua = '#689d6a'
+color_green = '#98971a'
+color_orange = '#d65d0e'
+color_purple = '#b16286'
+color_red = '#cc241d'
+color_yellow = '#d79921'
+
+[character]
+success_symbol = '[;](fg:color_green)'
+error_symbol = '[;](fg:color_red)'
+
+[directory]
+style = 'fg:color_blue'
+format = '[ $path ]($style)'
+truncation_length = 3
+truncation_symbol = '.../'
+truncate_to_repo = false
+
+[git_branch]
+style = 'fg:color_purple'
+format = 'on [ $symbol$branch ]($style)'
+
+[git_status]
+format = '$all_status$ahead_behind'
+ahead = '[ ⇡${count} ](fg:color_green)'
+behind = '[ ⇣${count} ](fg:color_green)'
+diverged = '[ ⇡${ahead_count}⇣${behind_count} ](fg:color_purple)'
+modified = '[ !${count} ](fg:color_yellow)'
+untracked = '[ ?${count} ](fg:color_aqua)'
+stashed = '[ \$${count} ](fg:color_orange)'
+staged = '[ +${count} ](fg:color_green)'
+deleted = '[ ✘${count} ](fg:color_red)'
+renamed = '[ »${count} ](fg:color_orange)'
+
+[nodejs]
+style = 'fg:color_aqua'
+format = '[ \[ $version \] ]($style)'
+
